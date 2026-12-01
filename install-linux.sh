@@ -41,6 +41,7 @@ main() {
     install_zed
     install_vscode
     log "Linux setup complete!"
+    "$DOTFILES_DIR/private-env.sh"
 }
 
 main "$@"

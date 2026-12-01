@@ -64,6 +64,7 @@ main() {
     install_socat
     setup_ssh
     log "WSL setup complete!"
+    "$DOTFILES_DIR/private-env.sh"
 }
 
 main "$@"

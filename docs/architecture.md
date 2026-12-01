@@ -8,6 +8,7 @@
 ├── install.sh              # 共通ベース(Linux/WSL 両方から呼ばれる)
 ├── install-linux.sh        # Linux デスクトップ用(install.sh + GUI エディタ)
 ├── install-wsl.sh          # WSL 用(install.sh + SSH relay)
+├── private-env.sh          # 非公開の環境リポジトリの取得と sync(任意)
 │
 ├── .zshenv                 # zsh 起動時の最初に読まれる(XDG_CONFIG_HOME 等を設定)
 │
@@ -25,7 +26,8 @@
 │       └── Zed/            # Zed settings.json / keymap.json
 │
 ├── windows/
-│   └── extensions.txt      # VSCode 拡張機能リスト(bootstrap.ps1 が参照)
+│   ├── extensions.txt      # VSCode 拡張機能リスト(bootstrap.ps1 が参照)
+│   └── profile.ps1         # pwsh 7 の共通プロファイル($PROFILE から読み込む)
 │
 ├── docs/                   # ドキュメント(このディレクトリ)
 ├── .chezmoiignore          # chezmoi の配備対象を AppData/ のみに制限(OS で分岐)
@@ -35,12 +37,14 @@
 ## インストールスクリプトの設計
 
 ```
-bootstrap.ps1(Windows: WSL 確認・npiperelay・chezmoi・VSCode 拡張)
+bootstrap.ps1(Windows: WSL 確認・npiperelay・winget アプリ・chezmoi・pwsh profile・VSCode 拡張・herdr の wsl 登録)
     └→ wsl: git clone → install-wsl.sh(WSL 固有: wsl.conf・SSH relay)
-                            └→ install.sh(CLI ツール共通)
+                            ├→ install.sh(CLI ツール共通)
+                            └→ private-env.sh(非公開の環境があれば sync)
 
 install-linux.sh(Linux GUI 固有: Zed・VSCode)
-    └→ install.sh
+    ├→ install.sh
+    └→ private-env.sh
 ```
 
 `install.sh` が行う処理:
