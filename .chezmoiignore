@@ -1,6 +1,11 @@
 # chezmoi は Windows 側でのみ使用し、AppData/ 以下だけを配備する。
 # WSL/Linux 側の設定 (.config/ 等) は install.sh の symlink で管理するため全て無視。
 README.md
+docs
+AGENTS.md
+CLAUDE.md
+hub-config.toml
+private-env.sh
 bootstrap.ps1
 Dockerfile.test
 install.sh

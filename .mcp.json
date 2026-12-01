@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "hub": {
+      "args": [
+        "mcp",
+        "--channel"
+      ],
+      "command": "hub",
+      "env": {},
+      "type": "stdio"
+    }
+  }
+}
