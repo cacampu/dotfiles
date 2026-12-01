@@ -123,15 +123,15 @@ symlink() {
 # state が漏れる(例: zsh が ZDOTDIR に書く .zcompdump)ため、中身をファイル単位でリンクする。
 FILE_LINK_DIRS="zsh"
 
-# ディレクトリ内の全ファイルを構造を保ったまま個別 symlink する(repo に無い state ファイルには触れない)。
+# ディレクトリ内の git 管理下のファイルを構造を保ったまま個別 symlink する。
+# 以前の丸ごと symlink で repo に溜まった state(.gitignore 済み)は拾わない。
 link_dir_contents() {
-    local srcdir="$1" dstdir="$2" f rel
+    local srcdir="$1" dstdir="$2" rel
     [ -L "$dstdir" ] && rm -f "$dstdir"   # 旧: dir 全体が symlink だった場合は実 dir に戻す
     mkdir -p "$dstdir"
-    while IFS= read -r f; do
-        rel="${f#"$srcdir"/}"
-        symlink "$f" "$dstdir/$rel"
-    done < <(find "$srcdir" \( -type f -o -type l \))
+    while IFS= read -r -d '' rel; do
+        symlink "$srcdir/$rel" "$dstdir/$rel"
+    done < <(git -C "$srcdir" ls-files -z .)
 }
 
 # .config/ 直下のエントリを $HOME/.config/ へリンクする。原則ディレクトリごと symlink
